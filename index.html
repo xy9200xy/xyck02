@@ -2341,7 +2341,6 @@ function animateSwitch(nextIndex, dir, after) {
 
     setTimeout(function () { state.animating = false; }, 300);
     if (after) after();
-    else if (!state.reading) { stopSpeech(); clearSpeakTimer(); speakCard(); }
   };
 }
 
@@ -2349,6 +2348,12 @@ function go(dir, after) {
   const len = state.deck.length;
   if (!len) return;
   const next = (state.index + dir + len) % len;   // 首尾循环
+  // 手动翻页时必须在用户手势内同步发声，否则 iOS 会静默拦截
+  if (!after && !state.reading) {
+    stopSpeech();
+    clearSpeakTimer();
+    speakCard(state.deck[next]);
+  }
   animateSwitch(next, dir, after);
 }
 
@@ -2514,8 +2519,8 @@ function estimateSpeechMs(text, lang) {
 }
 
 /* 读一张卡：先英文，再中文；done 回调用于连续朗读 */
-function speakCard(done) {
-  const item = currentItem();
+function speakCard(item, done) {
+  if (!item) item = currentItem();
   if (!item) { if (done) done(); return; }
 
   if (state.muted) {
@@ -2536,7 +2541,7 @@ function speakCard(done) {
 
 function readCurrent() {
   if (!state.reading) return;
-  speakCard(function () {
+  speakCard(currentItem(), function () {
     if (!state.reading) return;
     readTimer = setTimeout(function () {
       if (!state.reading) return;
