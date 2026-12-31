@@ -230,6 +230,71 @@
     .pill{min-height:40px}
     .pill.big{min-height:46px}
   }
+
+  /* ---------- 平板 / iPad ---------- */
+  @media (min-width:768px){
+    body{padding:24px 24px 0}
+    .app{--gap:12px;width:min(720px,100%);justify-content:center;gap:14px}
+    .brand{font-size:clamp(30px,3.4vw,36px)}
+    .card{height:clamp(280px,46dvh,400px);margin-bottom:0;padding:56px 32px 30px;border-radius:30px}
+    .counter{top:22px;left:26px;font-size:16px}
+    .card-body{gap:14px}
+    .word{font-size:clamp(50px,6vw,70px)}
+    .phonetic,.meaning{font-size:clamp(20px,2vw,25px)}
+    .pill{min-height:48px;font-size:15.5px}
+    .pill.big{min-height:54px;font-size:17px}
+    .row{gap:12px}
+    .slide-open{height:60px;margin-top:18px}
+    .slide-hint{font-size:15.5px}
+    .drawer{width:min(520px,66%)}
+    .panel{width:min(620px,100%);max-height:min(84dvh,760px)}
+    .group-grid{grid-template-columns:repeat(3,1fr)}
+    .group-row{padding:16px 12px}
+    .fav-word{font-size:19px}
+    .fav-meaning{font-size:14px}
+  }
+
+  /* ---------- 电脑 / 宽屏 ---------- */
+  @media (min-width:1024px){
+    body{padding:32px 32px 0}
+    .app{width:min(880px,100%);gap:16px}
+    .brand{font-size:clamp(34px,3vw,40px)}
+    .card{height:clamp(320px,48dvh,460px);padding:60px 40px 34px}
+    .word{font-size:clamp(54px,4.6vw,76px)}
+    .phonetic,.meaning{font-size:clamp(21px,1.6vw,26px)}
+    .pill{min-height:50px;font-size:16px}
+    .pill.big{min-height:56px;font-size:17.5px}
+    .slide-open{height:62px}
+    .panel{width:min(680px,100%)}
+    .drawer{width:min(560px,58%)}
+  }
+
+  @media (min-width:1440px){
+    .app{width:min(940px,100%)}
+    .card{height:clamp(360px,50dvh,500px)}
+  }
+
+  /* ---------- 手机横屏 / 矮屏 ---------- */
+  @media (max-height:520px) and (orientation:landscape){
+    body{padding:8px 14px 0}
+    .app{--gap:6px;gap:6px;padding-bottom:8px;justify-content:flex-start}
+    .brand{font-size:17px}
+    .card{height:clamp(140px,42dvh,200px);padding:32px 14px 12px;border-radius:18px}
+    .counter{top:10px;left:14px;font-size:12px}
+    .card-body{gap:4px}
+    .word{font-size:clamp(28px,4.4vw,40px)}
+    .phonetic,.meaning{font-size:clamp(13px,1.9vw,16px)}
+    .pill{min-height:32px;font-size:12px;border-radius:12px}
+    .pill.big{min-height:36px;font-size:13.5px}
+    .slide-open{height:40px;margin-top:6px}
+    .slide-hint{font-size:12px;padding-left:48px}
+    .slide-knob{width:48px}
+  }
+
+  /* 触摸设备不要保留 hover 抬升 */
+  @media (hover:none){
+    .pill:hover,.group-row:hover{transform:none;box-shadow:0 4px 10px -6px rgba(33,48,80,.28)}
+  }
 </style>
 </head>
 <body>
