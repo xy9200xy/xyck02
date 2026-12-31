@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>中考英语1600词</title>
+<style>
+  :root{
+    --bg:#eef2fa;
+    --card:#ffffff;
+    --line:#dfe6f2;
+    --ink:#2b3245;
+    --muted:#7d8ba3;
+    --green:#2e7d32;
+    --blue:#3b6ef5;
+    --red:#df443d;
+    --shadow:0 14px 34px -22px rgba(33,48,80,.5);
+    --gap:clamp(7px,1.1vh,12px);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100dvh;padding:16px 16px 0;
+    display:flex;flex-direction:column;align-items:center;overflow-x:hidden;
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.lock{overflow:hidden}
+
+  .app{
+    width:min(560px,100%);flex:1 1 auto;min-height:0;
+    display:flex;flex-direction:column;gap:var(--gap);padding-bottom:12px;
+  }
+
+  /* ---------- 顶部 ---------- */
+  .top{padding:2px 4px}
+  .brand{margin:0;text-align:center;font-size:clamp(23px,5.6vw,30px);font-weight:800;letter-spacing:.5px;white-space:nowrap}
+  .count{
+    min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#ffd166;color:#5f4400;
+    font-size:12px;font-weight:700;display:inline-grid;place-items:center;font-variant-numeric:tabular-nums;
+  }
+
+  /* ---------- 卡片 ---------- */
+  .card{
+    position:relative;display:flex;flex-direction:column;
+    flex:0 0 auto;height:clamp(240px,44dvh,360px);margin:4px 0 auto;padding:48px 20px 26px;
+    background:var(--card);border:1px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow);will-change:transform,opacity;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .counter{position:absolute;top:18px;left:22px;font-size:15px;color:#6f7f97;font-variant-numeric:tabular-nums}
+  .card-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+  .word{
+    margin:0;font-size:clamp(40px,10vw,58px);line-height:1.1;font-weight:700;
+    color:var(--green);letter-spacing:-.5px;word-break:break-word;
+  }
+  .phonetic{font-size:clamp(18px,4vw,23px);color:#93a0b8;letter-spacing:.4px}
+  .meaning{font-size:clamp(18px,4.2vw,23px);line-height:1.5;font-weight:500;color:var(--ink)}
+
+  /* ---------- 通用按钮 ---------- */
+  .pill{
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    min-height:clamp(40px,5.6vh,46px);padding:0 12px;border-radius:999px;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink);
+    font-family:inherit;font-size:14.5px;font-weight:500;white-space:nowrap;cursor:pointer;
+    box-shadow:0 4px 10px -6px rgba(33,48,80,.28);
+    transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease,opacity .18s;
+  }
+  .pill:hover{background:#f7f9fe;border-color:#cfdaea;transform:translateY(-2px);box-shadow:0 12px 22px -12px rgba(33,48,80,.42)}
+  .pill:active{transform:translateY(0) scale(.985);box-shadow:0 3px 8px -5px rgba(33,48,80,.3)}
+  .pill:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+  .pill svg{width:17px;height:17px;flex:0 0 17px}
+  .pill.big{min-height:clamp(46px,6.6vh,54px);font-size:17px;font-weight:600}
+  .pill.wide{width:100%}
+  .pill.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 20px -12px rgba(59,110,245,.95)}
+  .pill.primary:hover{background:#3262e8;border-color:#3262e8}
+  .pill.danger{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 20px -12px rgba(223,68,61,.95)}
+  .pill.danger:hover{background:#cd3a33;border-color:#cd3a33}
+  .pill.accent{background:#eef4ff;border-color:#c8daff;color:#2f5bd0}
+  .pill.accent:hover{background:#e2ecff;border-color:#a9c4ff}
+  /* ---------- 卡片内收藏星标 ---------- */
+  .card-star{
+    position:absolute;top:16px;right:16px;z-index:2;width:42px;height:42px;border-radius:50%;
+    display:grid;place-items:center;cursor:pointer;
+    background:#f6f8fd;border:1.5px solid #e3eaf6;color:#aab6c9;
+    transition:transform .16s ease,background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s;
+  }
+  .card-star svg{width:21px;height:21px}
+  .card-star svg path{fill:none;transition:fill .2s ease}
+  .card-star:hover{background:#fdf6e3;border-color:#f0d79a;transform:scale(1.06)}
+  .card-star:active{transform:scale(.96)}
+  .card-star.active{color:#dfa300;background:#fff8e3;border-color:#f0c14b;box-shadow:0 6px 14px -8px rgba(224,168,0,.9)}
+  .card-star.active svg path{fill:#ffc93c}
+
+  /* ---------- 滑动解锁式入口 ---------- */
+  .slide-open{
+    position:relative;height:clamp(50px,6.8vh,58px);border-radius:999px;
+    background:#e8effb;border:1.5px solid #d8e3f5;overflow:hidden;
+    user-select:none;-webkit-user-select:none;touch-action:none;
+    margin-top:clamp(14px,2.4vh,22px);
+  }
+  .slide-open::after{
+    content:'';position:absolute;inset:0;border-radius:999px;pointer-events:none;
+    background:linear-gradient(90deg,#cfe1ff,#e8effb);
+    opacity:var(--p,0);transition:opacity .12s ease;
+  }
+  .slide-hint{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    padding-left:56px;font-size:14.5px;color:#7f8da5;pointer-events:none;
+    opacity:calc(1 - var(--p,0) * .85);transition:opacity .12s ease;
+  }
+  .slide-knob{
+    position:absolute;left:5px;top:5px;bottom:5px;width:62px;border-radius:999px;
+    display:grid;place-items:center;cursor:grab;z-index:2;padding:0;
+    background:#fff;border:1px solid #dae4f4;color:#3b6ef5;
+    box-shadow:0 6px 14px -8px rgba(33,48,80,.65);
+    transition:transform .28s cubic-bezier(.2,.8,.2,1),background .2s,border-color .2s,color .2s;
+  }
+  .slide-knob:active{cursor:grabbing}
+  .slide-knob svg{width:18px;height:18px;pointer-events:none}
+  .slide-open.dragging .slide-knob{background:#3b6ef5;border-color:#3b6ef5;color:#fff}
+
+  .row{display:grid;gap:var(--gap)}
+  .row.two{grid-template-columns:1fr 1fr}
+  .row.three{grid-template-columns:repeat(3,1fr)}
+
+  /* ---------- 弹层 ---------- */
+  .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .24s ease,visibility .24s ease}
+  .modal.open{opacity:1;visibility:visible}
+  .mask{position:absolute;inset:0;background:rgba(23,33,54,.36);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .panel{
+    position:relative;width:min(540px,100%);display:flex;flex-direction:column;overflow:hidden;
+    background:#fff;border-radius:22px;box-shadow:0 30px 70px -30px rgba(20,32,60,.55);
+    max-height:min(82dvh,680px);transform:translateY(14px) scale(.985);
+    transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  }
+  .modal.open .panel{transform:none}
+  .panel-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid #eef2f9}
+  .panel-head h2{margin:0;font-size:17px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+  .head-sub{font-size:12.5px;font-weight:400;color:var(--muted)}
+  .panel-body{flex:1;min-height:0;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+  .panel-foot{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid #eef2f9}
+  .export-note{
+    flex:0 0 auto;padding:12px 20px;font-size:12.5px;line-height:1.75;color:#4d5c76;
+    background:#f3f8ff;border-top:1px solid #e6eefa;
+  }
+  .export-note b{color:#2f4a7a;font-weight:600}
+  .panel-foot .spacer{flex:1}
+  .icon-btn{
+    flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;cursor:pointer;
+    background:#f4f7fd;border:1px solid #e6ecf7;color:#7a8799;transition:background .2s,color .2s;
+  }
+  .icon-btn:hover{background:#e9effa;color:#334}
+  .icon-btn svg{width:16px;height:16px}
+
+  /* ---------- 左侧滑出抽屉（选取词组） ---------- */
+  .drawer-wrap{
+    position:fixed;inset:0;z-index:70;display:flex;justify-content:flex-start;align-items:stretch;
+    opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease;
+  }
+  .drawer-wrap.open{opacity:1;visibility:visible}
+  .drawer{
+    position:relative;width:min(420px,88%);height:100%;max-height:none;
+    display:flex;flex-direction:column;overflow:hidden;background:var(--bg);
+    border-radius:0 24px 24px 0;box-shadow:24px 0 60px -30px rgba(20,32,60,.5);
+    transform:translateX(-100%);
+    transition:transform .46s cubic-bezier(.22,.82,.24,1);
+  }
+  .drawer-wrap.open .drawer{transform:translateX(0)}
+
+  /* ---------- 分组列表 ---------- */
+  .group-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .group-row{
+    display:flex;align-items:center;justify-content:center;width:100%;padding:14px 12px;
+    border-radius:14px;font-family:inherit;text-align:center;color:var(--ink);cursor:pointer;
+    background:#fff;border:1.5px solid #e6edf8;box-shadow:0 4px 10px -6px rgba(33,48,80,.26);
+    transition:background .18s,border-color .18s,transform .18s,box-shadow .18s;
+  }
+  .group-row:hover{background:#fdfefe;border-color:#c9dbff;transform:translateY(-2px);box-shadow:0 12px 22px -12px rgba(33,48,80,.44)}
+  .group-row:active{background:#eaf2ff;transform:scale(.98);box-shadow:0 3px 8px -5px rgba(33,48,80,.3)}
+  .group-name{display:block;font-size:15px;font-weight:700;letter-spacing:.2px}
+  .group-tip{margin:0 0 12px;font-size:13px;color:var(--muted);text-align:center}
+  #groupStep2{margin-block:auto;width:100%}
+  .order-stack{display:flex;flex-direction:column;gap:12px}
+  .order-stack .pill{width:100%;min-height:48px;font-size:15px}
+  #groupSheet .panel-body{justify-content:flex-start}
+  #groupFoot .link-btn{
+    width:100%;align-self:center;height:36px;min-height:36px;padding:0 18px;
+    font-size:13px;font-weight:600;letter-spacing:.3px;
+    background:var(--blue);color:#fff;border:1px solid var(--blue);
+    box-shadow:0 8px 18px -10px rgba(59,110,245,.9);
+  }
+  #groupFoot .link-btn:hover{background:#3262e8;border-color:#3262e8;color:#fff;transform:translateY(-2px);box-shadow:0 14px 24px -12px rgba(59,110,245,.95)}
+  #groupFoot .link-btn svg{width:14px;height:14px;flex:0 0 14px}
+  #groupFoot{justify-content:center;padding:10px 20px;border-top:1px solid #eef2f9}
+
+  /* ---------- 重点词列表 ---------- */
+  .fav-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:14px;background:#f5f8fd;border:1px solid #e6edf8}
+  .fav-main{flex:1;min-width:0;text-align:left}
+  .fav-word{font-size:18px;font-weight:600;color:var(--ink);word-break:break-word}
+  .fav-phonetic{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px}
+  .fav-meaning{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:#56617a}
+  .empty{padding:30px 12px;text-align:center;font-size:14px;line-height:1.9;color:var(--muted)}
+
+  ::-webkit-scrollbar{width:8px}
+  ::-webkit-scrollbar-thumb{background:#d8e1ef;border-radius:99px}
+
+  @media (max-width:560px){
+    body{padding:12px 12px 0}
+    .brand{font-size:clamp(20px,5.6vw,24px)}
+    .card{min-height:clamp(190px,32dvh,280px);padding:46px 14px 22px;border-radius:22px}
+    .counter{top:15px;left:18px;font-size:14px}
+    .pill{min-height:clamp(40px,5.4vh,44px);font-size:13px;padding:0 8px}
+    .pill svg{width:15px;height:15px;flex-basis:15px}
+    .pill.big{font-size:15.5px;min-height:clamp(46px,6.4vh,52px)}
+    .row{gap:clamp(6px,1vh,9px)}
+    .drawer{width:min(360px,92%)}
+  }
+  @media (max-width:380px){
+    .pill{font-size:12px;gap:5px}
+    .row.three .pill{padding:0 5px}
+  }
+  @media (max-height:760px){
+    :root{--gap:6px}
+    .app{gap:6px;padding-bottom:10px}
+    .card{height:clamp(230px,42dvh,320px);padding:44px 18px 22px}
+    .card-body{gap:8px}
+    .pill{min-height:40px}
+    .pill.big{min-height:46px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1 class="brand">中考英语1600词</h1>
+  </header>
+
+  <div class="card" id="card">
+    <div class="counter" id="counter">1 / 1</div>
+    <button class="card-star" id="starBtn" type="button" aria-pressed="false" aria-label="收藏为重点词">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.75-5.2-2.75-5.2 2.75 1-5.75-4.2-4.1 5.8-.85z"/></svg>
+    </button>
+    <div class="card-body">
+      <h2 class="word" id="word">score</h2>
+      <div class="phonetic" id="phonetic">/skɔː(r)/</div>
+      <div class="meaning" id="meaning">n. &amp; v. 得分；进球</div>
+    </div>
+  </div>
+
+  <div class="row three">
+    <button class="pill primary" id="playAllBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8c0-.7.8-1.2 1.4-.8l10 7.2c.6.4.6 1.2 0 1.6l-10 7.2c-.6.4-1.4-.1-1.4-.8z"/></svg>
+      连续朗读
+    </button>
+    <button class="pill" id="playStartBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 20L9 12l10-8z" fill="currentColor" stroke="none"/><path d="M5 19V5"/></svg>
+      从头朗读
+    </button>
+    <button class="pill" id="muteBtn" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+      静音
+    </button>
+  </div>
+
+  <div class="row two">
+    <button class="pill" id="favBtn" type="button">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.75-5.2-2.75-5.2 2.75 1-5.75-4.2-4.1 5.8-.85z"/></svg>
+      查看重点词
+      <span class="count" id="favCount">0</span>
+    </button>
+    <button class="pill" id="onlyFavBtn" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.75-5.2-2.75-5.2 2.75 1-5.75-4.2-4.1 5.8-.85z"/></svg>
+      只复习重点词
+    </button>
+  </div>
+
+  <div class="slide-open" id="slideOpen">
+    <span class="slide-hint">按住滑块向右滑动，选取词组</span>
+    <button class="slide-knob" id="slideKnob" type="button" aria-label="滑动打开词组列表">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- 重点词 -->
+<div class="modal" id="favModal" role="dialog" aria-modal="true" aria-labelledby="favTitle" aria-hidden="true">
+  <div class="mask" data-close></div>
+  <div class="panel">
+    <div class="panel-head">
+      <h2 id="favTitle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#ffc93c" stroke="#e0a800" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.75-5.2-2.75-5.2 2.75 1-5.75-4.2-4.1 5.8-.85z"/></svg>
+        重点词 <span class="head-sub" id="favHeadSub">已收藏 0 个</span>
+      </h2>
+      <button class="icon-btn" type="button" data-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="panel-body" id="favList"></div>
+    <div class="export-note" id="exportNote" hidden></div>
+    <div class="panel-foot">
+      <button class="pill" type="button" data-close>关闭</button>
+      <span class="spacer"></span>
+      <button class="pill primary" id="copyBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        复制重点词
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 选取词组：从左侧滑出 -->
+<div class="drawer-wrap" id="groupSheet" role="dialog" aria-modal="true" aria-labelledby="groupTitle" aria-hidden="true">
+  <div class="mask" data-close></div>
+  <div class="drawer">
+    <div class="panel-head">
+      <h2 id="groupTitle">选取词组 <span class="head-sub" id="groupCount">共 1 组</span></h2>
+      <button class="icon-btn" type="button" data-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="panel-body">
+      <div id="groupStep1">
+        <div id="groupList" class="group-grid"></div>
+      </div>
+      <div id="groupStep2" hidden>
+        <p class="group-tip" id="orderTip">选择学习顺序</p>
+        <div class="order-stack">
+          <button class="pill" id="orderSeqBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+            顺序排列打开
+          </button>
+          <button class="pill" id="orderShuffleBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            乱序排列打开
+          </button>
+          <button class="pill" id="backToGroupsBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+            返回词组列表
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="panel-foot" id="groupFoot">
+      <a class="pill link-btn" id="resourceLink" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07L13 19.07"/></svg>
+        <span id="resourceLinkText">单词闪卡模式</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =======================================================================
+   词表数据：[单词, 音标, 词性, 释义, 例句, 例句翻译]
+   目前只有一组词，后续新增分组按同样结构加进 GROUPS 即可
+   ======================================================================= */
+const GROUPS = [
+  {
+    id: 'g1',
+    name: '第 1 组 · 示范词汇',
+    words: [
+      ['abandon','/əˈbændən/','v.','放弃；抛弃','They had to abandon the plan because of the storm.','因为暴风雨，他们不得不放弃这个计划。'],
+      ['abundant','/əˈbʌndənt/','adj.','丰富的；充裕的','The region has abundant rainfall all year round.','这个地区全年雨量充沛。'],
+      ['assume','/əˈsuːm/','v.','假定；承担','Let us assume the meeting starts at nine.','我们假定会议九点开始。'],
+      ['crucial','/ˈkruːʃl/','adj.','至关重要的','Sleep is crucial for memory.','睡眠对记忆至关重要。'],
+      ['interpret','/ɪnˈtɜːrprɪt/','v.','解释；口译','How do you interpret these results?','你如何解释这些结果？']
+    ]
+  },
+  {
+    id: 'g2',
+    name: '第 2 组 · 示范词汇',
+    words: [
+      ['achieve','/əˈtʃiːv/','v.','实现；达到','She worked hard to achieve her goal.','她努力实现自己的目标。'],
+      ['balance','/ˈbæləns/','n. & v.','平衡；余额','It is hard to balance work and life.','兼顾工作与生活很难。'],
+      ['challenge','/ˈtʃælɪndʒ/','n. & v.','挑战；质疑','Learning a language is a real challenge.','学一门语言是真正的挑战。'],
+      ['determine','/dɪˈtɜːmɪn/','v.','决定；决心','She determined to try again.','她决心再试一次。'],
+      ['generous','/ˈdʒenərəs/','adj.','慷慨的；大方的','He is generous with his time and money.','他在时间和金钱上都很慷慨。']
+    ]
+  }
+];
+
+/* 抽屉底部「更多学习资源」按钮的网址：把链接填进 url 的引号里即可 */
+const RESOURCE_LINK = {
+  url: 'https://xy9200xy.github.io/xyck01/',
+  label: '单词闪卡模式'
+};
+
+const GROUP_ITEMS = GROUPS.map(function (g, gi) {
+  return {
+    id: g.id,
+    name: '第' + ['一','二','三','四','五','六','七','八','九','十'][gi] + '组',
+    items: g.words.map(function (row, i) {
+      return {
+        id: g.id + '-' + i,
+        front: row[0], phonetic: row[1], pos: row[2], meaning: row[3],
+        example: row[4], translation: row[5]
+      };
+    })
+  };
+});
+const ALL_ITEMS = GROUP_ITEMS.reduce(function (acc, g) { return acc.concat(g.items); }, []);
+
+/* =======================================================================
+   状态
+   ======================================================================= */
+const STORE_KEY = 'flashcard.stars.v2';
+
+function loadStars() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    return new Set(raw ? JSON.parse(raw) : []);
+  } catch (e) { return new Set(); }
+}
+function saveStars() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(Array.from(state.favorites))); } catch (e) {}
+}
+
+const state = {
+  baseDeck: GROUP_ITEMS[0].items.slice(),
+  deck: GROUP_ITEMS[0].items.slice(),
+  index: 0,
+  favorites: loadStars(),
+  onlyFav: false,
+  reading: false,
+  muted: false,
+  animating: false
+};
+
+const el = {
+  card: document.getElementById('card'),
+  counter: document.getElementById('counter'),
+  word: document.getElementById('word'),
+  phonetic: document.getElementById('phonetic'),
+  meaning: document.getElementById('meaning'),
+  starBtn: document.getElementById('starBtn'),
+  onlyFavBtn: document.getElementById('onlyFavBtn'),
+  playAllBtn: document.getElementById('playAllBtn'),
+  playStartBtn: document.getElementById('playStartBtn'),
+  muteBtn: document.getElementById('muteBtn'),
+  slideOpen: document.getElementById('slideOpen'),
+  slideKnob: document.getElementById('slideKnob'),
+  favBtn: document.getElementById('favBtn'),
+  favCount: document.getElementById('favCount'),
+  favModal: document.getElementById('favModal'),
+  favList: document.getElementById('favList'),
+  favHeadSub: document.getElementById('favHeadSub'),
+  exportNote: document.getElementById('exportNote'),
+  copyBtn: document.getElementById('copyBtn'),
+  groupSheet: document.getElementById('groupSheet'),
+  groupList: document.getElementById('groupList'),
+  groupCount: document.getElementById('groupCount'),
+  groupStep1: document.getElementById('groupStep1'),
+  groupStep2: document.getElementById('groupStep2'),
+  orderTip: document.getElementById('orderTip'),
+  orderSeqBtn: document.getElementById('orderSeqBtn'),
+  orderShuffleBtn: document.getElementById('orderShuffleBtn'),
+  backToGroupsBtn: document.getElementById('backToGroupsBtn'),
+  resourceLink: document.getElementById('resourceLink'),
+  resourceLinkText: document.getElementById('resourceLinkText')
+};
+
+/* =======================================================================
+   工具
+   ======================================================================= */
+function currentItem() { return state.deck[state.index]; }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+  });
+}
+
+let speakSeq = 0;
+function speak(text, lang, onEnd) {
+  if (state.muted || !('speechSynthesis' in window)) { if (onEnd) setTimeout(onEnd, 0); return; }
+  const seq = ++speakSeq;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang === 'zh' ? 'zh-CN' : 'en-US';
+    u.rate = lang === 'zh' ? 1 : 0.9;
+    u.onend = function () { if (seq === speakSeq && onEnd) onEnd(); };
+    u.onerror = function () { if (seq === speakSeq && onEnd) onEnd(); };
+    window.speechSynthesis.speak(u);
+  } catch (e) { if (onEnd) onEnd(); }
+}
+function stopSpeech() {
+  speakSeq++;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+}
+
+/* =======================================================================
+   渲染
+   ======================================================================= */
+function renderCard() {
+  const item = currentItem();
+  if (!item) return;
+  el.counter.textContent = (state.index + 1) + ' / ' + state.deck.length;
+  el.word.textContent = item.front;
+  el.phonetic.textContent = item.phonetic || '';
+  el.phonetic.hidden = !item.phonetic;
+  el.meaning.textContent = (item.pos ? item.pos + ' ' : '') + item.meaning;
+
+  updateStar();
+}
+
+function updateStar() {
+  const item = currentItem();
+  const on = !!item && state.favorites.has(item.id);
+  el.starBtn.classList.toggle('active', on);
+  el.starBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  el.favCount.textContent = state.favorites.size;
+}
+
+/* =======================================================================
+   切换动画：卡片左右方向进出
+   ======================================================================= */
+function animateSwitch(nextIndex, dir, after) {
+  if (state.animating || nextIndex === state.index) { if (after) after(); return; }
+  if (nextIndex < 0 || nextIndex >= state.deck.length) return;
+  state.animating = true;
+
+  const outX = dir > 0 ? -140 : 140;
+
+  const out = el.card.animate([
+    { transform: 'translateX(0) scale(1)', opacity: 1 },
+    { transform: 'translateX(' + outX + 'px) scale(.95)', opacity: 0 }
+  ], { duration: 200, easing: 'cubic-bezier(.45,0,1,.55)', fill: 'forwards' });
+
+  out.onfinish = function () {
+    state.index = nextIndex;
+    renderCard();
+    out.cancel();
+    el.card.animate([
+      { transform: 'translateX(' + (-outX) + 'px) scale(.95)', opacity: 0 },
+      { transform: 'translateX(0) scale(1)', opacity: 1 }
+    ], { duration: 380, easing: 'cubic-bezier(.2,1.05,.3,1)' });
+
+    setTimeout(function () { state.animating = false; }, 300);
+    if (after) after();
+    else if (!state.reading) { stopSpeech(); clearSpeakTimer(); speakCard(); }
+  };
+}
+
+function go(dir, after) {
+  const len = state.deck.length;
+  if (!len) return;
+  const next = (state.index + dir + len) % len;   // 首尾循环
+  animateSwitch(next, dir, after);
+}
+
+/* =======================================================================
+   重点复习（收藏）
+   ======================================================================= */
+function toggleStar() {
+  const item = currentItem();
+  if (!item) return;
+  if (state.favorites.has(item.id)) state.favorites.delete(item.id);
+  else state.favorites.add(item.id);
+  saveStars();
+  updateStar();
+
+  if (state.onlyFav) {
+    const favs = ALL_ITEMS.filter(function (it) { return state.favorites.has(it.id); });
+    if (!favs.length) { exitOnlyFav(); return; }
+    state.deck = favs;
+    state.index = Math.min(state.index, state.deck.length - 1);
+    renderCard();
+  }
+}
+
+function favoriteItems() {
+  return ALL_ITEMS.filter(function (it) { return state.favorites.has(it.id); });
+}
+
+function renderFavorites() {
+  const list = favoriteItems();
+  el.favHeadSub.textContent = '已收藏 ' + list.length + ' 个';
+  if (!list.length) {
+    el.favList.innerHTML = '<div class="empty">还没有重点词<br>点击卡片右上角的星标即可收藏</div>';
+    el.copyBtn.disabled = true;
+    return;
+  }
+  el.copyBtn.disabled = false;
+  el.favList.innerHTML = list.map(function (it, i) {
+    return '<div class="fav-item">' +
+      '<div class="fav-main">' +
+        '<div class="fav-word">' + (i + 1) + '. ' + escapeHtml(it.front) +
+          (it.phonetic ? '<span class="fav-phonetic">' + escapeHtml(it.phonetic) + '</span>' : '') +
+        '</div>' +
+        '<p class="fav-meaning">' + escapeHtml(it.meaning) + '</p>' +
+      '</div>' +
+      '<button class="icon-btn" type="button" data-remove="' + it.id + '" aria-label="移除">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+      '</button>' +
+    '</div>';
+  }).join('');
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise(function (resolve, reject) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      if (ok) resolve(); else reject(new Error('copy failed'));
+    } catch (err) { reject(err); }
+  });
+}
+
+function copyFavorites() {
+  const list = favoriteItems();
+  if (!list.length) return;
+
+  const lines = [];
+  list.forEach(function (it, i) {
+    lines.push((i + 1) + '. ' + it.front + (it.phonetic ? '  ' + it.phonetic : '') + (it.pos ? '  ' + it.pos : ''));
+    lines.push('   释义：' + it.meaning);
+    if (it.example) lines.push('   例句：' + it.example);
+    if (it.translation) lines.push('   翻译：' + it.translation);
+    lines.push('');
+  });
+  const text = lines.join('\n').trim();
+
+  el.exportNote.hidden = false;
+  el.exportNote.innerHTML = '正在复制…';
+
+  copyText(text).then(function () {
+    el.exportNote.innerHTML =
+      '已复制 <b>' + list.length + ' 个重点词</b>到剪贴板<br>' +
+      '直接 <b>Ctrl + V</b>（Mac 为 ⌘ + V）粘贴到记事本、Word、微信等任意位置即可。';
+  }).catch(function () {
+    el.exportNote.innerHTML =
+      '自动复制被浏览器拦截了。<br>请点选右侧列表内容手动复制，或在浏览器地址栏允许该页面使用剪贴板。';
+  });
+}
+
+/* =======================================================================
+   只复习重点词
+   ======================================================================= */
+function enterOnlyFav() {
+  const favs = favoriteItems();
+  if (!favs.length) { el.starBtn.animate([{ transform: 'translateX(-3px)' }, { transform: 'translateX(3px)' }, { transform: 'translateX(0)' }], { duration: 260 }); return; }
+  stopReading();
+  state.onlyFav = true;
+  state.deck = favs;
+  state.index = 0;
+  el.onlyFavBtn.classList.add('accent');
+  el.onlyFavBtn.setAttribute('aria-pressed', 'true');
+  renderCard();
+}
+
+function exitOnlyFav() {
+  state.onlyFav = false;
+  state.deck = state.baseDeck.slice();
+  state.index = 0;
+  el.onlyFavBtn.classList.remove('accent');
+  el.onlyFavBtn.setAttribute('aria-pressed', 'false');
+  renderCard();
+}
+
+function toggleOnlyFav() {
+  if (state.onlyFav) exitOnlyFav();
+  else enterOnlyFav();
+}
+
+/* =======================================================================
+   连续朗读
+   ======================================================================= */
+let readTimer = null;
+let speakTimer = null;
+
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8c0-.7.8-1.2 1.4-.8l10 7.2c.6.4.6 1.2 0 1.6l-10 7.2c-.6.4-1.4-.1-1.4-.8z"/></svg>';
+const ICON_STOP = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';
+const ICON_SOUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>';
+const ICON_MUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M16 9l5 6"/><path d="M21 9l-5 6"/></svg>';
+
+function clearSpeakTimer() {
+  if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+}
+
+function updateReadBtn() {
+  const on = state.reading;
+  el.playAllBtn.classList.toggle('primary', !on);
+  el.playAllBtn.classList.toggle('danger', on);
+  el.playAllBtn.innerHTML = (on ? ICON_STOP : ICON_PLAY) + (on ? '停止朗读' : '连续朗读');
+  el.playAllBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+
+function stopReading() {
+  state.reading = false;
+  if (readTimer) { clearTimeout(readTimer); readTimer = null; }
+  clearSpeakTimer();
+  stopSpeech();
+  updateReadBtn();
+}
+
+/* 静音时按文字长度估算朗读时长，保持与有声时相同的翻页节奏 */
+function estimateSpeechMs(text, lang) {
+  const n = (text || '').length;
+  return lang === 'zh' ? (360 + n * 175) : (340 + n * 85);
+}
+
+/* 读一张卡：先英文，再中文；done 回调用于连续朗读 */
+function speakCard(done) {
+  const item = currentItem();
+  if (!item) { if (done) done(); return; }
+
+  if (state.muted) {
+    if (!done) return;
+    clearSpeakTimer();
+    speakTimer = setTimeout(done, estimateSpeechMs(item.front, 'en') + 220 + estimateSpeechMs(item.meaning, 'zh'));
+    return;
+  }
+
+  speak(item.front, 'en', function () {
+    if (state.muted) { if (done) done(); return; }
+    speakTimer = setTimeout(function () {
+      if (state.muted) { if (done) done(); return; }
+      speak(item.meaning, 'zh', function () { if (done) done(); });
+    }, 220);
+  });
+}
+
+function readCurrent() {
+  if (!state.reading) return;
+  speakCard(function () {
+    if (!state.reading) return;
+    readTimer = setTimeout(function () {
+      if (!state.reading) return;
+      go(1, readCurrent);
+    }, 900);
+  });
+}
+
+function startReading(fromStart) {
+  stopReading();
+  if (fromStart) {
+    state.index = 0;
+    renderCard();
+  }
+  state.reading = true;
+  updateReadBtn();
+  readCurrent();
+}
+
+function toggleMute() {
+  state.muted = !state.muted;
+  el.muteBtn.classList.toggle('accent', state.muted);
+  el.muteBtn.setAttribute('aria-pressed', state.muted ? 'true' : 'false');
+  el.muteBtn.innerHTML = (state.muted ? ICON_MUTE : ICON_SOUND) + (state.muted ? '已静音' : '静音');
+
+  if (state.muted) stopSpeech();
+
+  // 朗读中切换静音：按新的节奏从当前这张继续，避免卡住
+  if (state.reading) {
+    if (readTimer) { clearTimeout(readTimer); readTimer = null; }
+    clearSpeakTimer();
+    readCurrent();
+  }
+}
+
+/* =======================================================================
+   选取词组（左侧抽屉）
+   ======================================================================= */
+function renderGroupList() {
+  el.groupList.innerHTML = GROUP_ITEMS.map(function (g) {
+    return '<button class="group-row" type="button" data-gid="' + g.id + '">' +
+      '<span class="group-name">' + escapeHtml(g.name) + '</span>' +
+    '</button>';
+  }).join('');
+}
+
+let pendingGroupId = null;
+
+function showGroupStep(step, gid) {
+  pendingGroupId = gid || null;
+  el.groupStep1.hidden = step !== 1;
+  el.groupStep2.hidden = step !== 2;
+  if (step === 2) {
+    const g = GROUP_ITEMS.filter(function (x) { return x.id === gid; })[0];
+    el.orderTip.textContent = (g ? g.name : '') + ' · 选择学习顺序';
+  }
+}
+
+function shuffleList(list) {
+  const arr = list.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+
+function startGroupDeck(gid, shuffled) {
+  const g = GROUP_ITEMS.filter(function (x) { return x.id === gid; })[0];
+  if (!g) return;
+  const items = shuffled ? shuffleList(g.items) : g.items.slice();
+  stopReading();
+  state.onlyFav = false;
+  el.onlyFavBtn.classList.remove('accent');
+  el.onlyFavBtn.setAttribute('aria-pressed', 'false');
+  state.baseDeck = items;
+  state.deck = items.slice();
+  state.index = 0;
+  closeOverlays();
+  renderCard();
+}
+
+/* =======================================================================
+   弹层
+   ======================================================================= */
+function openOverlay(node) {
+  node.classList.add('open');
+  node.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('lock');
+}
+function closeOverlays() {
+  [el.favModal, el.groupSheet].forEach(function (n) {
+    n.classList.remove('open');
+    n.setAttribute('aria-hidden', 'true');
+  });
+  document.body.classList.remove('lock');
+  stopSpeech();
+}
+
+/* =======================================================================
+   事件
+   ======================================================================= */
+/* 点屏幕左半边 = 上一个，右半边 = 下一个（按钮等交互元素除外） */
+document.addEventListener('click', function (e) {
+  if (document.body.classList.contains('lock')) return;
+  if (e.target.closest('button, a, input, label, .modal, .drawer-wrap, .slide-open')) return;
+  stopReading();
+  if (e.clientX < window.innerWidth / 2) go(-1);
+  else go(1);
+});
+
+el.starBtn.addEventListener('click', function (e) {
+  e.stopPropagation();
+  toggleStar();
+});
+
+el.onlyFavBtn.addEventListener('click', toggleOnlyFav);
+
+el.playAllBtn.addEventListener('click', function () {
+  if (state.reading) stopReading();
+  else startReading(false);
+});
+el.playStartBtn.addEventListener('click', function () { startReading(true); });
+el.muteBtn.addEventListener('click', toggleMute);
+
+el.favBtn.addEventListener('click', function () {
+  renderFavorites();
+  el.exportNote.hidden = true;
+  openOverlay(el.favModal);
+});
+el.copyBtn.addEventListener('click', copyFavorites);
+el.favList.addEventListener('click', function (e) {
+  const btn = e.target.closest('[data-remove]');
+  if (!btn) return;
+  state.favorites.delete(btn.getAttribute('data-remove'));
+  saveStars();
+  renderFavorites();
+  updateStar();
+  if (state.onlyFav) {
+    const favs = favoriteItems();
+    if (!favs.length) { exitOnlyFav(); return; }
+    state.deck = favs;
+    state.index = Math.min(state.index, state.deck.length - 1);
+    renderCard();
+  }
+});
+
+/* 滑动解锁：拖到最右端才打开词组抽屉 */
+const slide = { dragging: false, startX: 0, delta: 0, max: 0 };
+
+function openGroupSheet() {
+  stopReading();
+  renderGroupList();
+  el.groupCount.textContent = '共 ' + GROUP_ITEMS.length + ' 组';
+  showGroupStep(1);
+  openOverlay(el.groupSheet);
+}
+
+function slideTravel() {
+  return Math.max(0, el.slideOpen.clientWidth - el.slideKnob.offsetWidth - 10);
+}
+
+el.slideKnob.addEventListener('pointerdown', function (e) {
+  if (e.button !== undefined && e.button !== 0) return;
+  e.preventDefault();
+  slide.dragging = true;
+  slide.startX = e.clientX;
+  slide.delta = 0;
+  slide.max = slideTravel();
+  el.slideKnob.style.transition = 'none';
+  el.slideOpen.classList.add('dragging');
+  try { el.slideKnob.setPointerCapture(e.pointerId); } catch (err) {}
+});
+
+el.slideKnob.addEventListener('pointermove', function (e) {
+  if (!slide.dragging) return;
+  const d = Math.max(0, Math.min(slide.max, e.clientX - slide.startX));
+  slide.delta = d;
+  el.slideKnob.style.transform = 'translateX(' + d + 'px)';
+  el.slideOpen.style.setProperty('--p', slide.max ? (d / slide.max).toFixed(3) : 0);
+});
+
+function endSlide() {
+  if (!slide.dragging) return;
+  slide.dragging = false;
+  el.slideOpen.classList.remove('dragging');
+  el.slideKnob.style.transition = 'transform .28s cubic-bezier(.2,.8,.2,1), background .2s, border-color .2s, color .2s';
+
+  const passed = slide.max > 0 && slide.delta >= slide.max * 0.85;
+  slide.delta = 0;
+
+  if (passed) {
+    el.slideKnob.style.transform = 'translateX(' + slide.max + 'px)';
+    el.slideOpen.style.setProperty('--p', 1);
+    setTimeout(function () {
+      openGroupSheet();
+      el.slideKnob.style.transition = 'none';
+      el.slideKnob.style.transform = 'translateX(0)';
+      el.slideOpen.style.setProperty('--p', 0);
+      setTimeout(function () {
+        el.slideKnob.style.transition = 'transform .28s cubic-bezier(.2,.8,.2,1), background .2s, border-color .2s, color .2s';
+      }, 80);
+    }, 150);
+  } else {
+    el.slideKnob.style.transform = 'translateX(0)';
+    el.slideOpen.style.setProperty('--p', 0);
+  }
+}
+el.slideKnob.addEventListener('pointerup', endSlide);
+el.slideKnob.addEventListener('pointercancel', endSlide);
+el.groupList.addEventListener('click', function (e) {
+  const row = e.target.closest('[data-gid]');
+  if (!row) return;
+  showGroupStep(2, row.getAttribute('data-gid'));
+});
+el.orderSeqBtn.addEventListener('click', function () {
+  if (pendingGroupId) startGroupDeck(pendingGroupId, false);
+});
+el.orderShuffleBtn.addEventListener('click', function () {
+  if (pendingGroupId) startGroupDeck(pendingGroupId, true);
+});
+el.backToGroupsBtn.addEventListener('click', function () { showGroupStep(1); });
+
+/* 底部学习资源链接：URL 配好后点击直接跳转 */
+el.resourceLinkText.textContent = RESOURCE_LINK.label;
+(function initResourceLink() {
+  const url = (RESOURCE_LINK.url || '').trim();
+  if (url) {
+    el.resourceLink.href = url;
+    el.resourceLink.target = '_blank';
+    el.resourceLink.rel = 'noopener';
+  }
+})();
+el.resourceLink.addEventListener('click', function (e) {
+  const url = (RESOURCE_LINK.url || '').trim();
+  if (!url) {
+    e.preventDefault();
+    el.resourceLinkText.textContent = '链接待配置';
+    setTimeout(function () { el.resourceLinkText.textContent = RESOURCE_LINK.label; }, 1600);
+  }
+});
+
+document.addEventListener('click', function (e) {
+  if (e.target.closest('[data-close]')) closeOverlays();
+});
+
+document.addEventListener('keydown', function (e) {
+  const locked = document.body.classList.contains('lock');
+  if (e.key === 'Escape') { if (locked) closeOverlays(); return; }
+  if (locked) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); stopReading(); go(-1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); stopReading(); go(1); }
+});
+
+/* 初始化 */
+renderCard();
+updateReadBtn();
+</script>
+</body>
+</html>
